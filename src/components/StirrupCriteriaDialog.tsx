@@ -154,7 +154,7 @@ export default function StirrupCriteriaDialog({
           <div>
             {tab === 'Forma' && (
               <>
-                <div className="fields-2">
+                <div className="fields-3 stirrup-shape-row">
                   <label className="field">
                     Formato
                     <select
@@ -190,6 +190,28 @@ export default function StirrupCriteriaDialog({
                       <option value="open">Aberto</option>
                     </select>
                   </label>
+                  {!clamp && c.profile.shape !== 'free' && (
+                    <label className="field">
+                      Referência das medidas
+                      <select
+                        aria-label="Referência das medidas"
+                        value={c.profile.reference}
+                        onChange={(e) =>
+                          profile({
+                            reference: e.target
+                              .value as StirrupProfile['reference'],
+                          })
+                        }
+                      >
+                        <option value="axis">
+                          Dimensões no eixo do estribo
+                        </option>
+                        <option value="concrete">
+                          Seção de concreto + cobrimento
+                        </option>
+                      </select>
+                    </label>
+                  )}
                 </div>
                 {clamp && c.profile.clamp ? (
                   <>
@@ -220,21 +242,21 @@ export default function StirrupCriteriaDialog({
                     {[0, 1].map((i) => (
                       <fieldset key={i}>
                         <legend>Centro longitudinal {i + 1}</legend>
-                        {num(
-                          `Bitola longitudinal ${i + 1} (mm)`,
-                          c.profile.clamp!.diameters[i],
-                          (v) => {
-                            const diameters = [
-                              ...c.profile.clamp!.diameters,
-                            ] as [number, number];
-                            diameters[i] = v;
-                            profile({
-                              clamp: { ...c.profile.clamp!, diameters },
-                            });
-                          },
-                          0.01,
-                        )}
-                        <div className="fields-2">
+                        <div className="fields-3">
+                          {num(
+                            `Bitola longitudinal ${i + 1} (mm)`,
+                            c.profile.clamp!.diameters[i],
+                            (v) => {
+                              const diameters = [
+                                ...c.profile.clamp!.diameters,
+                              ] as [number, number];
+                              diameters[i] = v;
+                              profile({
+                                clamp: { ...c.profile.clamp!, diameters },
+                              });
+                            },
+                            0.01,
+                          )}
                           {(['x', 'y'] as const).map((axis) =>
                             num(
                               `Centro ${i + 1} ${axis} local (mm)`,
@@ -281,27 +303,7 @@ export default function StirrupCriteriaDialog({
                   </>
                 ) : c.profile.shape !== 'free' ? (
                   <>
-                    <label className="field">
-                      Referência das medidas
-                      <select
-                        aria-label="Referência das medidas"
-                        value={c.profile.reference}
-                        onChange={(e) =>
-                          profile({
-                            reference: e.target
-                              .value as StirrupProfile['reference'],
-                          })
-                        }
-                      >
-                        <option value="axis">
-                          Dimensões no eixo do estribo
-                        </option>
-                        <option value="concrete">
-                          Seção de concreto + cobrimento
-                        </option>
-                      </select>
-                    </label>
-                    <div className="fields-2">
+                    <div className="fields-3">
                       {num(
                         c.profile.shape === 'circle'
                           ? 'Diâmetro da seção (mm)'
@@ -345,7 +347,7 @@ export default function StirrupCriteriaDialog({
                     (gapAngle) => profile({ gapAngle }),
                     0.01,
                   )}
-                <div className="fields-2">
+                <div className="fields-4">
                   {num(
                     'Bitola do estribo (mm)',
                     c.diameter,
@@ -387,7 +389,7 @@ export default function StirrupCriteriaDialog({
                   return (
                     <fieldset key={end}>
                       <legend>Gancho {i + 1}</legend>
-                      <div className="fields-2">
+                      <div className="fields-4 hook-row">
                         <label className="field">
                           Dobra
                           <select

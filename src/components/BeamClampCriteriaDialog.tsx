@@ -135,7 +135,7 @@ export default function BeamClampCriteriaDialog({
                   medidas no eixo até os vértices teóricos, antes do
                   arredondamento.
                 </p>
-                <div className="fields-2">
+                <div className="fields-3">
                   {num(
                     'Comprimento longitudinal L (mm)',
                     c.profile.longitudinal,
@@ -214,7 +214,7 @@ export default function BeamClampCriteriaDialog({
                       <legend>
                         Ponta aberta {i + 1} · terminação geométrica
                       </legend>
-                      <div className="fields-2">
+                      <div className="fields-4 hook-row">
                         <label className="field">
                           Gancho
                           <select

@@ -2,6 +2,8 @@
 
 ## Não lançado
 
+- Janelas de critérios de estribo, estribo helicoidal, grampo de viga e telas soldadas (#212): cada janela mantém tamanho, abas e rodapé ao trocar de aba, com campos curtos em linhas de 3 ou 4 colunas e espaçamentos compactados. Em 1280×720 e 1366×768 cabem sem rolagem nos casos usuais; em telas menores ou com zoom, só o corpo rola. Valores, prévias, validação, padrões e o que é aplicado ao confirmar não mudam.
+
 - Séries variáveis e tabela de comprimentos individuais (#145, AS-77): entidade física de série com variantes que são armaduras reais (IDs estáveis, estação, estado exato/estimado, origem e total declarado), consulta determinística compartilhada pela RA, tabela e saídas, agrupamento só por regras de fabricação, tabela na prancha com prévia, ocultar/mostrar, blocos/continuações, subtotais e total da série, PDF/DXF de pranchas e lista por variante no CSV por escopo. Registros exatos por variante para adaptadores de fabricação, com bloqueio de estimativas. Formato nativo /40 para séries e /43 para a composição com máscaras independentes /41 (sem ocupar /42, reservado à PR #218), com leitura dos contratos anteriores sem conversão implícita; pacote de detalhamento inalterado e recusa explícita de séries. [Uso, convenções e limites](docs/TABELA-DE-COMPRIMENTOS-VARIAVEIS.md).
 
 - Barra livre por comprimento na direção do cursor (#211): digitação em mm pela linha de comando, alternando com cliques e coordenadas na mesma barra; direção efetiva da prévia com ORTO, distância sem novo encaixe, avisos que conservam o rascunho e histórico da barra inteira. Formato e cálculos físicos existentes preservados. [Uso e verificação](docs/BARRA-POR-COMPRIMENTO.md).
